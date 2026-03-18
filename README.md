@@ -1,42 +1,41 @@
+# 🤖 AI Agent CLI with Groq AI
 
-```markdown
-# 🤖 AI Agent CLI dengan Groq AI
+An AI Agent project built using Node.js, Express, MySQL, and Groq AI with an MVC concept without a view layer. All interactions are performed via the terminal.
 
-Project AI Agent menggunakan Node.js, Express, MySQL, dan Groq AI dengan konsep MVC tanpa view. Semua interaksi dilakukan melalui terminal.
+## 📋 TABLE OF CONTENTS
 
-## 📋 DAFTAR ISI
-- [Fitur](#fitur)
-- [Teknologi](#teknologi)
-- [Struktur Folder](#struktur-folder)
-- [Cara Mendapatkan API Key Groq](#cara-mendapatkan-api-key-groq)
-- [Cara Instalasi](#cara-instalasi)
-- [Konfigurasi Database](#konfigurasi-database)
-- [Model AI yang Direkomendasikan](#model-ai-yang-direkomendasikan)
-- [Cara Penggunaan](#cara-penggunaan)
-- [REST API](#rest-api)
-- [Troubleshooting](#troubleshooting)
+* [Features](#features)
+* [Technologies](#technologies)
+* [Folder Structure](#folder-structure)
+* [How to Get Groq API Key](#how-to-get-groq-api-key)
+* [Installation Guide](#installation-guide)
+* [Database Configuration](#database-configuration)
+* [Recommended AI Models](#recommended-ai-models)
+* [Usage Guide](#usage-guide)
+* [REST API](#rest-api)
+* [Troubleshooting](#troubleshooting)
 
-## ✨ FITUR
+## ✨ FEATURES
 
-- ✅ Kirim prompt ke AI (Groq API)
-- ✅ CRUD interaksi dengan database MySQL
-- ✅ Terminal-based interactive menu
-- ✅ MVC Architecture
-- ✅ REST API endpoints
-- ✅ Error handling lengkap
-- ✅ Cek model yang tersedia
-- ✅ Update setting real-time
+* ✅ Send prompts to AI (Groq API)
+* ✅ CRUD interaction with MySQL database
+* ✅ Terminal-based interactive menu
+* ✅ MVC Architecture
+* ✅ REST API endpoints
+* ✅ Complete error handling
+* ✅ Check available models
+* ✅ Real-time settings update
 
-## 🛠️ TEKNOLOGI
+## 🛠️ TECHNOLOGIES
 
-- **Node.js** v14+
-- **Express.js** - Web framework
-- **MySQL** v5.7+
-- **Groq AI API** - AI provider
-- **Axios** - HTTP client
-- **dotenv** - Environment variables
+* **Node.js** v14+
+* **Express.js** - Web framework
+* **MySQL** v5.7+
+* **Groq AI API** - AI provider
+* **Axios** - HTTP client
+* **dotenv** - Environment variables
 
-## 📁 STRUKTUR FOLDER
+## 📁 FOLDER STRUCTURE
 
 ```
 ai-agent-cli/
@@ -59,30 +58,34 @@ ai-agent-cli/
 └── README.md
 ```
 
-## 🔑 CARA MENDAPATKAN API KEY GROQ
+## 🔑 HOW TO GET GROQ API KEY
 
-### 1. Daftar/Login ke Groq Console
-- Buka website [GroqCloud Console](https://console.groq.com)
-- Klik **Sign Up** jika belum punya akun, atau **Login** jika sudah
+### 1. Sign Up / Login to Groq Console
 
-### 2. Buat API Key
-- Setelah login, klik menu **API Keys** di sidebar kiri
-- Klik tombol **+ Create API Key**
-- Masukkan **nama** untuk API Key (contoh: "AI Agent Project")
-- Klik **Submit**
+* Open the website [GroqCloud Console](https://console.groq.com)
+* Click **Sign Up** if you don’t have an account, or **Login** if you already have one
 
-### 3. Salin API Key
-- Setelah dibuat, akan muncul API Key (format: `gsk_...`)
-- **SALIN DAN SIMPAN** API Key tersebut di tempat aman
-- *Perhatian: API Key hanya ditampilkan sekali, jika hilang harus buat baru*
+### 2. Create API Key
 
-### 4. Info Penting
-- Groq menyediakan **free tier** dengan limit tertentu
-- API Key bersifat rahasia, jangan pernah dishare atau di-commit ke GitHub
+* After logging in, click the **API Keys** menu on the left sidebar
+* Click the **+ Create API Key** button
+* Enter a **name** for the API Key (example: "AI Agent Project")
+* Click **Submit**
 
-## 🚀 CARA INSTALASI
+### 3. Copy API Key
 
-### 1. Clone atau Buat Project
+* After creation, the API Key will appear (format: `gsk_...`)
+* **COPY AND SAVE** the API Key in a secure place
+* *Note: API Key is only shown once, if lost you must create a new one*
+
+### 4. Important Information
+
+* Groq provides a **free tier** with certain limits
+* API Keys are confidential, never share or commit them to GitHub
+
+## 🚀 INSTALLATION GUIDE
+
+### 1. Clone or Create Project
 
 ```bash
 mkdir ai-agent-cli
@@ -97,9 +100,9 @@ npm install express mysql2 dotenv axios
 npm install -D nodemon
 ```
 
-### 3. Setup File Environment
+### 3. Setup Environment File
 
-Buat file `.env` di root folder project:
+Create a `.env` file in the root project folder:
 
 ```env
 # Server Configuration
@@ -111,30 +114,31 @@ DB_USER=root
 DB_PASSWORD=yourpassword
 DB_NAME=ai_agent_db
 
-# Groq API Configuration (ISI DENGAN API KEY ANDA!)
-GROQ_API_KEY=ISI API KEY ANDA
+# Groq API Configuration (FILL WITH YOUR API KEY!)
+GROQ_API_KEY=YOUR_API_KEY_HERE
 GROQ_MODEL=llama-3.3-70b-versatile
 GROQ_API_URL=https://api.groq.com/openai/v1/chat/completions
 ```
 
-**⚠️ PENTING:** 
-- Ganti `yourpassword` dengan password MySQL Anda
-- API Key sudah terisi dengan key yang Anda berikan
-- File `.env` jangan pernah di-commit ke GitHub (sudah di .gitignore)
+**⚠️ IMPORTANT:**
 
-### 4. Login ke MySQL Server
+* Replace `yourpassword` with your MySQL password
+* Fill the API Key with your own key
+* Never commit the `.env` file to GitHub (already in .gitignore)
+
+### 4. Login to MySQL Server
 
 ```bash
-# Login ke MySQL
+# Login to MySQL
 mysql -u root -p
 ```
 
 ```sql
--- Buat database
+-- Create database
 CREATE DATABASE IF NOT EXISTS ai_agent_db;
 USE ai_agent_db;
 
--- Buat tabel interactions 
+-- Create interactions table 
 CREATE TABLE IF NOT EXISTS ai_interactions (
     id INT AUTO_INCREMENT PRIMARY KEY,
     prompt TEXT NOT NULL,
@@ -144,12 +148,12 @@ CREATE TABLE IF NOT EXISTS ai_interactions (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
--- Cek hasil
+-- Check result
 SHOW TABLES;
 EXIT;
 ```
 
-### 5. Jalankan Aplikasi
+### 5. Run Application
 
 ```bash
 # Development mode
@@ -159,91 +163,97 @@ npm run dev
 npm start
 ```
 
-## 🗄️ PERINTAH DATABASE
+## 🗄️ DATABASE COMMANDS
 
-### Melihat Semua Interaksi
+### View All Interactions
+
 ```sql
 USE ai_agent_db;
 SELECT * FROM ai_interactions ORDER BY created_at DESC;
 ```
 
-### Mencari Interaksi Berdasarkan Prompt
+### Search Interaction by Prompt
+
 ```sql
 SELECT * FROM ai_interactions WHERE prompt LIKE '%hello%';
 ```
 
-### Menghapus Interaksi Lama
+### Delete Old Interactions
+
 ```sql
 DELETE FROM ai_interactions WHERE created_at < DATE_SUB(NOW(), INTERVAL 30 DAY);
 ```
 
-### Backup Interaksi
+### Backup Interactions
+
 ```sql
 SELECT * INTO OUTFILE '/tmp/backup_interactions.sql'
 FROM ai_interactions;
 ```
 
-## 🤖 MODEL AI YANG DIREKOMENDASIKAN
+## 🤖 RECOMMENDED AI MODELS
 
-### Model yang PASTI Bekerja
+### Models That DEFINITELY Work
 
-| Model | Kecepatan | Context | Keterangan |
-|-------|-----------|---------|------------|
-| **`llama-3.3-70b-versatile`** | Cepat | 131072 | ✅ **PALING STABIL - DEFAULT** |
-| `llama-3.1-8b-instant` | Sangat Cepat | 131072 | Untuk tugas ringan |
-| `qwen/qwen3-32b` | Sedang | 131072 | Alternatif bagus |
+| Model                         | Speed     | Context | Description                 |
+| ----------------------------- | --------- | ------- | --------------------------- |
+| **`llama-3.3-70b-versatile`** | Fast      | 131072  | ✅ **MOST STABLE - DEFAULT** |
+| `llama-3.1-8b-instant`        | Very Fast | 131072  | For lightweight tasks       |
+| `qwen/qwen3-32b`              | Medium    | 131072  | Good alternative            |
 
-### Cara Ganti Model
-Edit file `.env` dan ubah nilai `GROQ_MODEL`:
+### How to Change Model
+
+Edit the `.env` file and change the `GROQ_MODEL` value:
 
 ```env
 GROQ_MODEL=llama-3.3-70b-versatile  # Recommended
-# GROQ_MODEL=llama-3.1-8b-instant   # Alternatif cepat
-# GROQ_MODEL=qwen/qwen3-32b          # Alternatif lain
+# GROQ_MODEL=llama-3.1-8b-instant   # Faster alternative
+# GROQ_MODEL=qwen/qwen3-32b          # Other alternative
 ```
 
-### Cara Cek Model Tersedia
+### How to Check Available Models
 
 ```bash
 node src/utils/checkModels.js
 ```
 
-Atau melalui menu aplikasi: **Menu 5**
+Or via application menu: **Menu 5**
 
-## 📝 CARA PENGGUNAAN
+## 📝 USAGE GUIDE
 
-### Jalankan Aplikasi
+### Run Application
 
 ```bash
 npm run dev
 ```
 
-### Menu Interaktif
+### Interactive Menu
 
 ```
 ╔══════════════════════════════════════╗
-║            MENU UTAMA               ║
+║            MAIN MENU                ║
 ╠══════════════════════════════════════╣
-║ 1. Kirim prompt ke AI                ║
-║ 2. Lihat semua interaksi              ║
-║ 3. Lihat detail interaksi             ║
-║ 4. Hapus interaksi                    ║
-║ 5. Hapus SEMUA interaksi              ║
-║ 6. Cek model yang tersedia            ║
-║ 7. Cek status aplikasi                ║
-║ 8. Keluar                             ║
+║ 1. Send prompt to AI                ║
+║ 2. View all interactions           ║
+║ 3. View interaction details        ║
+║ 4. Delete interaction              ║
+║ 5. Delete ALL interactions         ║
+║ 6. Check available models          ║
+║ 7. Check application status        ║
+║ 8. Exit                            ║
 ╚══════════════════════════════════════╝
-Pilih menu (1-8): 
+Select menu (1-8): 
 ```
 
-### Contoh Penggunaan
+### Example Usage
 
-**Kirim Prompt (Menu 1):**
+**Send Prompt (Menu 1):**
+
 ```
-Masukkan prompt: give me syntax hello world in golang?
+Enter prompt: give me syntax hello world in golang?
 
-📤 Mengirim prompt ke Groq AI (Model: llama-3.3-70b-versatile)...
-✅ Response dari AI:
+📤 Sending prompt to Groq AI (Model: llama-3.3-70b-versatile)...
+✅ AI Response:
 ====================
 package main
 
@@ -253,56 +263,57 @@ func main() {
     fmt.Println("Hello, World!")
 }
 ====================
-📝 ID Interaksi: 1
+📝 Interaction ID: 1
 ```
 
-**Lihat Semua Interaksi (Menu 2):**
+**View All Interactions (Menu 2):**
+
 ```
-📋 DAFTAR SEMUA INTERAKSI:
+📋 ALL INTERACTIONS LIST:
 ==========================
 ID: 1
 Prompt: give me syntax hello world in golang?
 Model: llama-3.3-70b-versatile
-Waktu: 2026-03-19 01:35:22
+Time: 2026-03-19 01:35:22
 --------------------------
 ```
 
 ## 🌐 REST API
 
 ### Base URL
+
 ```
 http://localhost:3000
 ```
 
 ### Endpoints
 
-| Method | Endpoint | Deskripsi |
-|--------|----------|-----------|
-| GET | `/health` | Cek kesehatan server |
-| POST | `/chat` | Kirim prompt ke AI |
-| GET | `/interactions` | Dapatkan semua interaksi |
-| GET | `/interactions/:id` | Dapatkan detail interaksi |
-| DELETE | `/interactions/:id` | Hapus interaksi |
+| Method | Endpoint            | Description             |
+| ------ | ------------------- | ----------------------- |
+| GET    | `/health`           | Check server health     |
+| POST   | `/chat`             | Send prompt to AI       |
+| GET    | `/interactions`     | Get all interactions    |
+| GET    | `/interactions/:id` | Get interaction details |
+| DELETE | `/interactions/:id` | Delete interaction      |
 
-### Contoh API Call
+### Example API Call
 
 ```bash
-# Kirim prompt
+# Send prompt
 curl -X POST http://localhost:3000/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt": "Hello, what is AI?"}'
 
-# Lihat interaksi
+# View interactions
 curl http://localhost:3000/interactions
 
-# Lihat detail interaksi
+# View interaction details
 curl http://localhost:3000/interactions/1
 
-# Hapus interaksi
+# Delete interaction
 curl -X DELETE http://localhost:3000/interactions/1
 ```
 
-## 🎉 SELAMAT MENCOBA!
-**Happy Coding!** 🚀
-```
+## 🎉 HAPPY TRYING!
 
+**Happy Coding!** 🚀
